@@ -5,7 +5,7 @@
   "functions": {
     "api/analyze.ts": {
       "maxDuration": 120,
-      "includeFiles": "node_modules/@sparticuz/chromium/**"
+      "includeFiles": "{node_modules/@sparticuz/chromium/**,node_modules/lighthouse/**}"
     }
   }
 }
