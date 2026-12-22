@@ -1,5 +1,5 @@
 import lighthouse from "lighthouse";
-import * as chromeLauncher from "chrome-launcher";
+import puppeteer from "puppeteer-core";
 import { browserLaunch } from "./chrome.js";
 import {
   CLS_GOOD,
@@ -34,15 +34,17 @@ export type LabReading = { metrics: Metric[]; score: number | null; renderBlocki
 
 export async function readLab(url: string): Promise<LabReading> {
   const launch = await browserLaunch();
-  const chrome = await chromeLauncher.launch({
-    chromePath: launch.executablePath,
-    chromeFlags: launch.args,
+  const browser = await puppeteer.launch({
+    executablePath: launch.executablePath,
+    headless: launch.headless,
+    args: [...launch.args, "--remote-debugging-port=0"],
   });
   try {
+    const port = Number(new URL(browser.wsEndpoint()).port);
     const result = await lighthouse(url, {
       logLevel: "error",
       output: "json",
-      port: chrome.port,
+      port,
       onlyCategories: ["performance"],
       formFactor: "mobile",
     });
@@ -139,6 +141,6 @@ export async function readLab(url: string): Promise<LabReading> {
     const score = typeof rawScore === "number" && Number.isFinite(rawScore) ? Math.round(rawScore * 100) : null;
     return { metrics, score, renderBlocking: blocking };
   } finally {
-    await chrome.kill();
+    await browser.close();
   }
 }
