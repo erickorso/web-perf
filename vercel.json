@@ -5,7 +5,7 @@
   "functions": {
     "api/analyze.ts": {
       "maxDuration": 120,
-      "includeFiles": "{node_modules/@sparticuz/chromium/**,node_modules/lighthouse/**,node_modules/axe-core/**,node_modules/lighthouse-stack-packs/**,node_modules/third-party-web/**,node_modules/@paulirish/trace_engine/**}"
+      "includeFiles": "node_modules/**"
     }
   }
 }
