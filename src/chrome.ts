@@ -10,7 +10,7 @@ export type BrowserLaunch = {
 export async function browserLaunch(): Promise<BrowserLaunch> {
   if (process.env.VERCEL === "1") {
     const chromium = (await import("@sparticuz/chromium")).default;
-    chromium.setGraphicsMode = false;
+    chromium.setGraphicsMode = true;
     return {
       executablePath: await chromium.executablePath(),
       args: chromium.args,
