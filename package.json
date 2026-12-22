@@ -1,0 +1,34 @@
+{
+  "name": "web-perf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "analyze": "tsx src/cli.ts",
+    "ui": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.app.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",
+    "@fontsource/host-grotesk": "^5.3.0",
+    "@sparticuz/chromium": "^148.0.0",
+    "chrome-launcher": "^1.2.1",
+    "lighthouse": "^12.8.2",
+    "puppeteer-core": "^24.43.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.8"
+  }
+}
