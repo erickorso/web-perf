@@ -1,6 +1,6 @@
 # web-perf
 
-Report for one URL: headers, mobile Lighthouse, network timings, cache and CDN, and CrUX when a key is present.
+Public diagnosis tool: [perf.erickvargas.es](https://perf.erickvargas.es). Report for one URL: headers, mobile Lighthouse, network timings, cache and CDN, and CrUX when a key is present. This repo is the optimization case study behind [erickvargas.es](https://erickvargas.es).
 
 ```bash
 npm install
